@@ -1,14 +1,10 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import HalloweenDecorations from './components/HalloweenDecorations';
-import ChristmasDecorations from './components/ChristmasDecorations';
-import HalloweenTransition from './components/HalloweenTransition';
-import ChristmasTransition from './components/ChristmasTransition';
-import DoctorStrangeWelcomePortal from './components/DoctorStrangeWelcomePortal';
+import PortfolioLoader from './components/PortfolioLoader';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
@@ -16,7 +12,8 @@ import SkillsPage from './pages/SkillsPage';
 import ContactPage from './pages/ContactPage';
 
 function PortfolioShell() {
-  const { isDark, isHalloween, isChristmas, transitioningTheme, transitionId, clearTransition } = useTheme();
+  const { isDark } = useTheme();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     document.documentElement.style.cursor = 'auto';
@@ -26,26 +23,12 @@ function PortfolioShell() {
   return (
     <div
       className={`min-h-screen flex flex-col relative selection:bg-indigo-500/30 selection:text-indigo-200 ${
-        isHalloween
-          ? 'bg-[#0E0518] text-white'
-          : isChristmas
-          ? 'bg-[#041424] text-white'
-          : isDark
-          ? 'bg-[#070B14] text-white'
-          : 'bg-slate-50 text-slate-900'
+        isDark ? 'bg-[#070B14] text-white' : 'bg-slate-50 text-slate-900'
       }`}
     >
-      {isHalloween && <HalloweenDecorations />}
-      {isChristmas && <ChristmasDecorations />}
-
-      {transitioningTheme === 'portal' && (
-        <DoctorStrangeWelcomePortal key={`portal-${transitionId}`} onComplete={clearTransition} />
-      )}
-      {transitioningTheme === 'halloween' && (
-        <HalloweenTransition key={`halloween-${transitionId}`} onComplete={clearTransition} />
-      )}
-      {transitioningTheme === 'christmas' && (
-        <ChristmasTransition key={`christmas-${transitionId}`} onComplete={clearTransition} />
+      {/* Sequential Jumping Letter Loader: "Loading my portfolio" */}
+      {isLoading && (
+        <PortfolioLoader onComplete={() => setIsLoading(false)} />
       )}
 
       <Navbar />

@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "An active visitor session heartbeat for live visitor counting",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "Unique browser tab session identifier",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last client presence heartbeat"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when this visitor opened the page"
+        }
+      },
+      "required": ["sessionId", "lastSeen"]
+    }
+  },
+  "firestore": {
+    "/live_visitors/{sessionId}": {
+      "schema": "LiveSession",
+      "description": "Real-time presence tracking documents for currently active viewers"
+    }
+  }
+}

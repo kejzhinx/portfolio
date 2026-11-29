@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all unknown collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Real-time live visitor presence collection
+    match /live_visitors/{sessionId} {
+      // Anyone can read active visitor sessions to see genuine viewer counts
+      allow get: if isValidId(sessionId);
+      allow list: if true;
+
+      // Clients write their heartbeat document
+      allow create, update: if isValidId(sessionId) &&
+                               incoming().sessionId == sessionId &&
+                               incoming().lastSeen is timestamp &&
+                               incoming().lastSeen == request.time &&
+                               (!('joinedAt' in incoming()) || incoming().joinedAt is timestamp);
+
+      allow delete: if isValidId(sessionId);
+    }
+  }
+}

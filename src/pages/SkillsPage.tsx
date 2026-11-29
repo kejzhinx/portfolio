@@ -8,6 +8,7 @@ import {
   Terminal,
   Shield,
   Palette,
+  Bot,
   Database,
   Code2,
   Cpu,
@@ -381,6 +382,73 @@ const SKILLS_DATA: SkillItem[] = [
     fallbackIcon: Keyboard,
     description: 'Fast, accurate touch typing for rapid code writing, terminal command execution, and structured technical data entry.'
   },
+
+  // CMS Platforms & AI Engineering Tools
+  {
+    name: 'WordPress',
+    category: 'dev',
+    categoryLabel: 'CMS & Web',
+    role: 'CMS & Custom Themes',
+    iconBg: 'bg-[#21759B]/10 border-[#21759B]/30',
+    textColor: 'text-[#21759B]',
+    iconUrl: 'https://cdn.simpleicons.org/wordpress/21759B',
+    fallbackIcon: Globe,
+    description: 'Custom theme customization, plugin architecture, WooCommerce storefronts, and secure site administration.'
+  },
+  {
+    name: 'Wix',
+    category: 'dev',
+    categoryLabel: 'CMS & Web',
+    role: 'Visual Web Builder',
+    iconBg: 'bg-[#0C6EFC]/10 border-[#0C6EFC]/30',
+    textColor: 'text-[#0C6EFC]',
+    iconUrl: 'https://cdn.simpleicons.org/wix/0C6EFC',
+    fallbackIcon: Globe,
+    description: 'Responsive business websites, interactive site workflows, SEO configuration, and rapid client launches.'
+  },
+  {
+    name: 'Yola',
+    category: 'dev',
+    categoryLabel: 'CMS & Web',
+    role: 'Website Builder & Hosting',
+    iconBg: 'bg-[#6366F1]/10 border-[#6366F1]/30',
+    textColor: 'text-[#6366F1]',
+    fallbackIcon: Globe,
+    description: 'Streamlined small-business web publishing, custom HTML/CSS embeds, domain setup, and layout maintenance.'
+  },
+  {
+    name: 'ChatGPT',
+    category: 'dev',
+    categoryLabel: 'AI & Automation',
+    role: 'Prompt Engineering & Workflows',
+    iconBg: 'bg-[#10A37F]/10 border-[#10A37F]/30',
+    textColor: 'text-[#10A37F]',
+    iconUrl: 'https://cdn.simpleicons.org/openai/10A37F',
+    fallbackIcon: Bot,
+    description: 'Structured prompt engineering, code refactoring assistance, security documentation, and workflow prototyping.'
+  },
+  {
+    name: 'Gemini',
+    category: 'dev',
+    categoryLabel: 'AI & Automation',
+    role: 'Multimodal AI Integration',
+    iconBg: 'bg-[#8E75B2]/10 border-[#8E75B2]/30',
+    textColor: 'text-[#8E75B2]',
+    iconUrl: 'https://cdn.simpleicons.org/googlegemini/8E75B2',
+    fallbackIcon: Sparkles,
+    description: 'Multimodal analysis, rapid technical synthesis, API-driven AI prototyping, and complex debugging support.'
+  },
+  {
+    name: 'Claude Code',
+    category: 'dev',
+    categoryLabel: 'AI & Automation',
+    role: 'Agentic CLI Coding',
+    iconBg: 'bg-[#D97757]/10 border-[#D97757]/30',
+    textColor: 'text-[#D97757]',
+    iconUrl: 'https://cdn.simpleicons.org/anthropic/D97757',
+    fallbackIcon: Terminal,
+    description: 'Terminal-native agentic software engineering, multi-file codebase refactoring, automated testing, and CLI workflows.'
+  },
 ];
 
 function SkillIconRenderer({ skill }: { skill: SkillItem }) {
@@ -458,7 +526,7 @@ export default function SkillsPage() {
           Technologies & <span className="text-gradient">Core Capabilities</span>
         </h1>
 
-        <p className={`text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed break-words ${
+        <p className={`text-sm sm:text-base lg:text-lg max-w-2xl mx-auto sm:mx-0 leading-relaxed break-words ${
           isDark ? 'text-slate-400' : 'text-slate-600'
         }`}>
           A comprehensive collection of programming languages, cybersecurity assessment tools, hardware diagnostics, and technical capabilities I utilize daily.
@@ -579,14 +647,14 @@ export default function SkillsPage() {
               <CardBorderDecoration />
               <div className="space-y-4">
                 {/* Icon & Category */}
-                <div className="flex items-center justify-between">
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center p-2.5 border ${
+                <div className="flex items-center justify-between gap-2">
+                  <div className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center p-2.5 border ${
                     isDark ? skill.iconBg : 'bg-slate-50 border-slate-200'
                   } group-hover:scale-110 transition-transform`}>
                     <SkillIconRenderer skill={skill} />
                   </div>
 
-                  <span className={`text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border ${
+                  <span className={`shrink-0 whitespace-nowrap text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border ${
                     isHalloween
                       ? 'text-orange-300 bg-orange-950/40 border-orange-500/30'
                       : isChristmas

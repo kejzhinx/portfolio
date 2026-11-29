@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
 import ThemeSwitcher from './ThemeSwitcher';
+import LiveViewersBadge from './LiveViewersBadge';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -95,25 +96,12 @@ export default function Navbar() {
           className="flex items-center gap-3 group cursor-pointer text-left focus:outline-none"
         >
           <div className="relative">
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-md group-hover:scale-105 transition-all ${
-                isHalloween
-                ? 'bg-gradient-to-br from-emerald-600 to-teal-700 shadow-emerald-500/30'
-                : isChristmas
-                ? 'bg-gradient-to-br from-red-600 to-emerald-600 shadow-red-500/30'
-                : 'bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/30'
-            }`}>
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-md group-hover:scale-105 transition-all bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/30">
               K
             </div>
-            {isChristmas && (
-              <span className="absolute -top-2.5 -right-2 text-xs select-none">🎅</span>
-            )}
           </div>
           <span className={`text-lg font-bold tracking-tight transition-colors ${
-            isHalloween
-              ? 'text-emerald-300 group-hover:text-emerald-400'
-              : isChristmas
-              ? 'text-red-300 group-hover:text-red-400'
-              : isDark ? 'text-white group-hover:text-indigo-400' : 'text-slate-900 group-hover:text-indigo-600'
+            isDark ? 'text-white group-hover:text-indigo-400' : 'text-slate-900 group-hover:text-indigo-600'
           }`}>
             Kejzhin
           </span>
@@ -158,6 +146,9 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* Live Real-Time Active Viewers Counter */}
+          <LiveViewersBadge variant="navbar" />
+
           {/* Seasonal & Dark/Light Theme Switcher */}
           <ThemeSwitcher />
 

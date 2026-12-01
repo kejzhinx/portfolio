@@ -18,12 +18,12 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('kejzhin_portfolio_theme') as Theme | null;
+      const saved = localStorage.getItem('kejzhin_portfolio_theme_v2') as Theme | null;
       if (saved && (saved === 'dark' || saved === 'light')) {
         return saved;
       }
     }
-    return 'light'; // Default to light mode as requested
+    return 'dark';
   });
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.add('dark');
       root.style.colorScheme = 'dark';
     }
-    localStorage.setItem('kejzhin_portfolio_theme', theme);
+    localStorage.setItem('kejzhin_portfolio_theme_v2', theme);
   }, [theme]);
 
   const toggleTheme = () => {

@@ -43,9 +43,32 @@ export default function AboutPage() {
 
   const careerNodes: CareerNode[] = [
     {
+      id: 'jw-summit',
+      yearRange: '2026 - 2026',
+      isCurrent: false,
+      role: 'IT Support',
+      company: 'JW Summit Group Inc.',
+      location: 'On-Site & Client Deployments',
+      department: 'IT Infrastructure & Technical Support',
+      classification: 'Infrastructure',
+      scope: 'Client Onsite Support, Server & IMAP Mail Deployment, Hardware RMA & Security Systems',
+      highlights: [
+        'Provide onsite technical support, equipment installation, and troubleshooting at client sites',
+        'Performed RMA (Return Merchandise Authorization) item testing',
+        'Built a standalone IMAP email server integrated with a chat system',
+        'Assemble, install, configure, upgrade, and maintain computer hardware, software, printers, biometric devices, CCTV systems, servers, and network equipment',
+        'Monitor incoming support emails, handle technical inquiries, and respond to support tickets through email',
+        'Monitor and maintain company IT infrastructure, network connectivity, and internet services',
+        'Provide technical support and troubleshoot hardware, software, network, CCTV, and biometric system issues'
+      ],
+      technologies: ['IMAP Email Server', 'Chat Integration', 'CCTV & Biometrics', 'Network & Servers', 'RMA Diagnostics'],
+      deliverableMetric: { label: 'Support Coverage', value: 'Full Hardware & Network Stack' },
+      threatProfile: 'Infrastructure uptime, endpoint troubleshooting & hardware diagnostics'
+    },
+    {
       id: 'american-tech',
-      yearRange: '2025 - Present',
-      isCurrent: true,
+      yearRange: '2025 - 2026',
+      isCurrent: false,
       role: 'Data Management Staff',
       company: 'American Technologies Inc.',
       location: 'Enterprise On-Site',
@@ -215,7 +238,7 @@ export default function AboutPage() {
     }
   ];
 
-  const [activeNodeId, setActiveNodeId] = useState<string>('american-tech');
+  const [activeNodeId, setActiveNodeId] = useState<string>('jw-summit');
 
   const selectedNode = careerNodes.find((n) => n.id === activeNodeId) || careerNodes[0];
 
@@ -349,17 +372,6 @@ export default function AboutPage() {
                             <span>{node.yearRange}</span>
                           </div>
                         </div>
-
-                        {/* Metric Preview Pill-Free */}
-                        <div className="shrink-0 text-right pt-0.5">
-                          <span className={`text-[10px] font-mono uppercase tracking-wider block ${
-                            isSelected
-                              ? isDark ? 'text-indigo-300 font-bold' : 'text-indigo-700 font-bold'
-                              : 'text-slate-500'
-                          }`}>
-                            {node.classification}
-                          </span>
-                        </div>
                       </div>
                     </div>
                   );
@@ -382,27 +394,10 @@ export default function AboutPage() {
                     }`}
                   >
 
-                    {/* Header Meta: Category, Timeframe & Location */}
-                    <div className={`flex flex-wrap items-baseline justify-between gap-3 pb-5 border-b ${
+                    {/* Role Title, Company & Timeframe */}
+                    <div className={`space-y-2.5 pb-6 border-b ${
                       isDark ? 'border-white/[0.08]' : 'border-slate-200'
                     }`}>
-                      <div className="flex flex-wrap items-baseline gap-2 text-xs font-mono">
-                        <span className="text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">
-                          {selectedNode.classification}
-                        </span>
-                        <span className="text-slate-400">·</span>
-                        <span className="text-slate-500 dark:text-slate-400">{selectedNode.department}</span>
-                      </div>
-
-                      <div className="flex items-baseline gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-                        <span>{selectedNode.location}</span>
-                        <span>·</span>
-                        <span className="font-bold text-indigo-600 dark:text-indigo-400">{selectedNode.yearRange}</span>
-                      </div>
-                    </div>
-
-                    {/* Role Title and Company */}
-                    <div className="mt-6 space-y-2.5">
                       <h3 className={`text-2xl sm:text-3xl font-black tracking-tight leading-tight ${
                         isDark ? 'text-white' : 'text-slate-900'
                       }`}>
@@ -413,7 +408,9 @@ export default function AboutPage() {
                           {selectedNode.company}
                         </span>
                         <span className="mx-2 text-slate-400">·</span>
-                        <span>{selectedNode.scope}</span>
+                        <span className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
+                          {selectedNode.yearRange}
+                        </span>
                       </p>
                     </div>
 
